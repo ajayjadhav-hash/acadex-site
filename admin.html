@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
@@ -6,165 +5,160 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <title>Acadex Admin | Protected Console</title>
+  <title>Acadex Admin v3 | Bulk CSV Import &amp; Sitemap Manager</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="min-h-screen bg-[#09090b] p-4 text-zinc-100 sm:p-8">
-  <!-- Login Screen -->
-  <div id="loginBox" class="mx-auto mt-16 max-w-sm rounded-2xl border border-white/10 bg-[#111114] p-6">
-    <h1 class="text-lg font-extrabold">Acad<span class="text-lime-400">ex</span> Staff Login</h1>
-    <p class="mt-1 text-xs text-zinc-400">Authorized Admin &amp; Co-Admin only.</p>
-    <form id="loginForm" class="mt-4 space-y-3 text-xs">
-      <input id="loginUser" required placeholder="Username" class="w-full rounded-lg border border-white/10 bg-black px-3 py-2.5" />
-      <input id="loginPass" type="password" required placeholder="Password" class="w-full rounded-lg border border-white/10 bg-black px-3 py-2.5" />
-      <button type="submit" class="w-full rounded-xl bg-lime-400 py-2.5 font-bold text-black">Sign In</button>
-      <p id="loginErr" class="text-red-400"></p>
-    </form>
-  </div>
-
-  <!-- Protected Console -->
-  <div id="consoleBox" class="mx-auto hidden max-w-5xl">
+  <div class="mx-auto max-w-5xl">
     <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
-      <div>
-        <h1 class="text-xl font-extrabold">Acad<span class="text-lime-400">ex</span> Console</h1>
-        <p id="roleBadge" class="text-xs text-zinc-400"></p>
-      </div>
+      <a href="/" class="flex items-center gap-2.5">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" class="h-9 w-9 shrink-0">
+          <rect width="40" height="40" rx="10" fill="#a3e635"/>
+          <path d="M20 8L31 31H26.2L20 17.8L13.8 31H9L20 8Z" fill="#09090b"/>
+          <rect x="15.5" y="25.5" width="9" height="3" rx="1.5" fill="#09090b"/>
+        </svg>
+        <div class="flex flex-col leading-none">
+          <span class="text-lg font-extrabold tracking-tight">Acad<span class="text-lime-400">ex</span> Admin</span>
+          <span class="mt-0.5 text-[9px] font-semibold uppercase tracking-[0.14em] text-zinc-400">by GovJobWala</span>
+        </div>
+      </a>
       <div class="flex flex-wrap gap-2 text-xs font-bold">
-        <a href="/" class="rounded-lg border border-white/15 px-3 py-2">← Portal</a>
-        <label class="cursor-pointer rounded-lg border border-white/15 px-3 py-2">Import JSON <input id="importJson" type="file" accept=".json" class="hidden" /></label>
-        <button id="dlJson" class="rounded-lg bg-lime-400 px-3 py-2 text-black">Export data.json</button>
-        <button id="dlXml" class="rounded-lg bg-sky-400 px-3 py-2 text-black">Export sitemap.xml</button>
-        <button id="logoutBtn" class="rounded-lg border border-red-500/40 px-3 py-2 text-red-300">Logout</button>
+        <a href="index.html" class="rounded-lg border border-white/15 px-3 py-2 hover:bg-white/5">← Portal</a>
+        <label class="cursor-pointer rounded-lg border border-white/15 px-3 py-2 hover:bg-white/5">
+          Import JSON <input id="importJson" type="file" accept=".json" class="hidden" />
+        </label>
+        <button id="dlJson" class="rounded-lg bg-lime-400 px-3 py-2 text-black hover:bg-lime-300">Export data.json</button>
+        <button id="dlXml" class="rounded-lg bg-sky-400 px-3 py-2 text-black hover:bg-sky-300">Export sitemap.xml</button>
       </div>
     </div>
 
     <form id="form" class="mt-6 grid grid-cols-1 gap-3 rounded-2xl border border-white/10 bg-[#111114] p-5 text-xs sm:grid-cols-4">
       <input type="hidden" id="editIdx" value="-1" />
-      <input id="title" required placeholder="Title" class="rounded-lg border border-white/10 bg-black px-3 py-2 sm:col-span-2" />
-      <input id="url" required placeholder="/files/ieq.html" class="rounded-lg border border-white/10 bg-black px-3 py-2 sm:col-span-2" />
-      <input id="uni" list="uniList" required value="MSBTE" class="rounded-lg border border-white/10 bg-black px-3 py-2" />
+      <input id="title" required placeholder="Title (e.g. IEQ Model Answer 2026)" class="rounded-lg border border-white/10 bg-black px-3 py-2 sm:col-span-2" />
+      <input id="url" required placeholder="/files/ieq-model.html" class="rounded-lg border border-white/10 bg-black px-3 py-2 sm:col-span-2" />
+      <input id="uni" list="uniList" required value="MSBTE" placeholder="University" class="rounded-lg border border-white/10 bg-black px-3 py-2" />
       <datalist id="uniList"><option value="MSBTE"><option value="SPPU"><option value="DBATU"></datalist>
-      <input id="branch" required value="Mechanical" class="rounded-lg border border-white/10 bg-black px-3 py-2" />
-      <input id="sem" list="semList" required value="Sem 6" class="rounded-lg border border-white/10 bg-black px-3 py-2" />
+      <input id="branch" required value="Mechanical" placeholder="Branch" class="rounded-lg border border-white/10 bg-black px-3 py-2" />
+      <input id="sem" list="semList" required value="Sem 6" placeholder="Semester" class="rounded-lg border border-white/10 bg-black px-3 py-2" />
       <datalist id="semList"><option value="Sem 1"><option value="Sem 2"><option value="Sem 3"><option value="Sem 4"><option value="Sem 5"><option value="Sem 6"><option value="Sem 7"><option value="Sem 8"></datalist>
-      <input id="cat" list="catList" required value="PYQ" class="rounded-lg border border-white/10 bg-black px-3 py-2" />
+      <input id="cat" list="catList" required value="PYQ" placeholder="Category" class="rounded-lg border border-white/10 bg-black px-3 py-2" />
       <datalist id="catList"><option value="PYQ"><option value="Model Answer"><option value="Notes"><option value="Assignment"><option value="PAT"></datalist>
       <input id="subject" required placeholder="Subject" class="rounded-lg border border-white/10 bg-black px-3 py-2" />
-      <input id="code" placeholder="Code" class="rounded-lg border border-white/10 bg-black px-3 py-2" />
-      <input id="year" required value="2026" class="rounded-lg border border-white/10 bg-black px-3 py-2" />
-      <label class="flex items-center gap-2 sm:col-span-3"><input id="trending" type="checkbox" class="accent-lime-400" /> Trending</label>
-      <button type="submit" id="submitBtn" class="rounded-xl bg-lime-400 px-4 py-2.5 font-bold text-black">Save Resource</button>
+      <input id="code" placeholder="Code (e.g. 22657)" class="rounded-lg border border-white/10 bg-black px-3 py-2" />
+      <input id="year" required value="2026" placeholder="Year" class="rounded-lg border border-white/10 bg-black px-3 py-2" />
+      <label class="flex items-center gap-2 text-zinc-300 sm:col-span-3">
+        <input id="trending" type="checkbox" class="accent-lime-400" /> Mark as Trending in Sidebar
+      </label>
+      <button type="submit" id="submitBtn" class="rounded-xl bg-lime-400 px-4 py-2.5 font-bold text-black hover:bg-lime-300">Save Resource</button>
     </form>
 
     <section class="mt-6 rounded-2xl border border-white/10 bg-[#111114] p-5 text-xs">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <strong>Bulk CSV Import</strong>
-        <div class="flex gap-2">
-          <label class="cursor-pointer rounded-lg border border-white/15 px-3 py-1.5">Upload .csv <input id="importCsvFile" type="file" accept=".csv,text/csv" class="hidden" /></label>
-          <button type="button" id="importCsvBtn" class="rounded-lg bg-lime-400 px-3 py-1.5 font-bold text-black">Import Pasted CSV</button>
+        <div>
+          <h2 class="text-sm font-bold text-white">Bulk CSV Paste &amp; Import</h2>
+          <p class="text-zinc-400">Columns: <code>title,url,university,branch,semester,category,subject,code,year,trending</code></p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" id="loadSampleCsv" class="rounded-lg border border-white/15 px-3 py-1.5 font-semibold hover:bg-white/5">Load Sample CSV</button>
+          <label class="cursor-pointer rounded-lg border border-white/15 px-3 py-1.5 font-semibold hover:bg-white/5">
+            Upload .csv <input id="importCsvFile" type="file" accept=".csv,text/csv" class="hidden" />
+          </label>
+          <button type="button" id="importCsvBtn" class="rounded-lg bg-lime-400 px-3.5 py-1.5 font-bold text-black hover:bg-lime-300">Import Pasted CSV</button>
         </div>
       </div>
-      <textarea id="csvInput" rows="5" placeholder="title,url,university,branch,semester,category,subject,code,year,trending" class="mt-3 w-full rounded-xl border border-white/10 bg-black p-3 font-mono text-[11px]"></textarea>
-      <p id="csvStatus" class="mt-2 text-lime-400"></p>
+      <textarea id="csvInput" rows="5" placeholder="IEQ Descriptive PYQ 2026,/files/ieq.html,MSBTE,Mechanical,Sem 6,PYQ,Industrial Engineering & QC,22657,2026,true" class="mt-3 w-full rounded-xl border border-white/10 bg-black p-3 font-mono text-[11px] text-zinc-200 outline-none focus:border-lime-400"></textarea>
+      <div class="mt-3 flex flex-wrap items-center justify-between gap-3">
+        <label class="flex items-center gap-2 text-zinc-300"><input id="skipDuplicates" type="checkbox" checked class="accent-lime-400" /> Skip duplicate URLs</label>
+        <span id="csvStatus" class="font-medium text-lime-400"></span>
+      </div>
     </section>
 
     <div class="mt-6 flex items-center justify-between text-xs text-zinc-400">
-      <span>Saved: <strong id="countLabel" class="text-white">0</strong></span>
-      <button type="button" id="clearAllBtn" class="text-red-400 hover:underline">Clear All (Admin Only)</button>
+      <span>Saved Resources: <strong id="countLabel" class="text-white">0</strong></span>
+      <button type="button" id="clearAllBtn" class="text-red-400 hover:underline">Clear All</button>
     </div>
     <div id="list" class="mt-2 space-y-2 text-xs"></div>
   </div>
 
   <script>
-    const DOMAIN = 'https://acadex.govjobwala.com';
-    const KEY = 'acadex_console_items';
-    let role = null, items = JSON.parse(localStorage.getItem(KEY) || '[]');
-    const norm = u => (/^https?:\/\//i.test((u||'').trim()) ? u.trim() : ((u||'').trim().startsWith('/') ? u.trim() : '/' + (u||'').trim()));
-    const save = () => { localStorage.setItem(KEY, JSON.stringify(items)); draw(); };
-
-    function showConsole(session) {
-      role = session.role;
-      document.getElementById('loginBox').classList.add('hidden');
-      document.getElementById('consoleBox').classList.remove('hidden');
-      document.getElementById('roleBadge').textContent = `Signed in as ${session.user} (${role.toUpperCase()})`;
-      document.getElementById('clearAllBtn').classList.toggle('hidden', role !== 'admin');
-      draw();
-    }
-
-    async function checkSession() {
-      try {
-        const r = await fetch('/api/session', { cache: 'no-store' });
-        if (r.ok) { const d = await r.json(); if (d.authenticated) return showConsole(d); }
-      } catch {}
-    }
-
-    document.getElementById('loginForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const r = await fetch('/api/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username: loginUser.value.trim(), password: loginPass.value })
-      });
-      const d = await r.json().catch(() => ({}));
-      if (!r.ok || !d.ok) { loginErr.textContent = d.error || 'Login failed'; return; }
-      showConsole(d);
-    });
-
-    document.getElementById('logoutBtn').addEventListener('click', async () => {
-      await fetch('/api/logout', { method: 'POST' });
-      location.reload();
-    });
+    const DOMAIN = "https://acadex.govjobwala.com";
+    const STORAGE_KEY = "acadex_v3_items";
+    let items = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    const norm = (u) => { const c = (u || "").trim(); if (!c) return "/files/resource.html"; return /^https?:\/\//i.test(c) ? c : (c.startsWith("/") ? c : "/" + c); };
+    const save = () => { localStorage.setItem(STORAGE_KEY, JSON.stringify(items)); draw(); };
+    const esc = (s = "") => String(s).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
 
     function draw() {
       countLabel.textContent = items.length;
-      list.innerHTML = items.map((it, idx) => `
+      list.innerHTML = items.length ? items.map((it, idx) => `
         <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/10 bg-[#111114] p-3">
-          <div><strong>${it.title}</strong> <div class="text-zinc-400">${it.university} • ${it.branch} • ${it.semester} • ${it.category} • ${it.url}</div></div>
+          <div><strong>${esc(it.title)}</strong> ${it.trending ? '<span class="ml-1.5 rounded bg-amber-400/20 px-1.5 py-0.5 text-amber-300">🔥 Trending</span>' : ""}
+            <div class="text-zinc-400">${esc(it.university)} • ${esc(it.branch)} • ${esc(it.semester)} • ${esc(it.category)} • ${esc(it.url)}</div>
+          </div>
           <div class="flex gap-2">
             <button onclick="editItem(${idx})" class="rounded bg-white/10 px-2.5 py-1">Edit</button>
             <button onclick="delItem(${idx})" class="rounded bg-red-500/20 px-2.5 py-1 text-red-300">Delete</button>
           </div>
-        </div>`).join('');
+        </div>`).join("") : '<p class="rounded-xl border border-dashed border-white/10 p-6 text-center text-zinc-500">No resources yet.</p>';
     }
-    window.editItem = idx => { const it = items[idx]; editIdx.value = idx; title.value = it.title; url.value = it.url; uni.value = it.university; branch.value = it.branch; sem.value = it.semester; cat.value = it.category; subject.value = it.subject; code.value = it.code || ''; year.value = it.year; trending.checked = !!it.trending; submitBtn.textContent = 'Update Resource'; };
-    window.delItem = idx => { items.splice(idx, 1); save(); };
-    clearAllBtn.onclick = () => { if (role === 'admin' && confirm('Clear all?')) { items = []; save(); } };
 
-    form.addEventListener('submit', e => {
+    window.editItem = (idx) => { const it = items[idx]; editIdx.value = idx; title.value = it.title; url.value = it.url; uni.value = it.university; branch.value = it.branch; sem.value = it.semester; cat.value = it.category; subject.value = it.subject; code.value = it.code || ""; year.value = it.year; trending.checked = !!it.trending; submitBtn.textContent = "Update Resource"; };
+    window.delItem = (idx) => { items.splice(idx, 1); save(); };
+    clearAllBtn.onclick = () => { if (confirm("Clear all?")) { items = []; save(); } };
+
+    form.addEventListener("submit", (e) => {
       e.preventDefault();
       const idx = Number(editIdx.value);
-      const entry = { id: idx >= 0 ? items[idx].id : 'r-' + Date.now(), addedAt: idx >= 0 ? items[idx].addedAt : Date.now(), title: title.value.trim(), url: norm(url.value), university: uni.value.trim(), branch: branch.value.trim(), semester: sem.value.trim(), category: cat.value.trim(), subject: subject.value.trim(), code: code.value.trim(), year: year.value.trim(), trending: trending.checked };
+      const entry = { id: idx >= 0 ? items[idx].id : "r-" + Date.now(), addedAt: idx >= 0 ? items[idx].addedAt : Date.now(), title: title.value.trim(), url: norm(url.value), university: uni.value.trim(), branch: branch.value.trim(), semester: sem.value.trim(), category: cat.value.trim(), subject: subject.value.trim(), code: code.value.trim(), year: year.value.trim(), trending: trending.checked };
       if (idx >= 0) items[idx] = entry; else items.unshift(entry);
-      editIdx.value = '-1'; submitBtn.textContent = 'Save Resource'; e.target.reset(); save();
+      editIdx.value = "-1"; submitBtn.textContent = "Save Resource"; e.target.reset(); uni.value = "MSBTE"; branch.value = "Mechanical"; sem.value = "Sem 6"; cat.value = "PYQ"; year.value = "2026"; save();
     });
 
+    function parseCsv(text) {
+      const rows = []; let row = [], cur = "", q = false;
+      const s = text.replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+      for (let i = 0; i < s.length; i++) {
+        const ch = s[i], nx = s[i + 1];
+        if (ch === '"') { if (q && nx === '"') { cur += '"'; i++; } else q = !q; }
+        else if (ch === "," && !q) { row.push(cur.trim()); cur = ""; }
+        else if (ch === "\n" && !q) { row.push(cur.trim()); if (row.some(Boolean)) rows.push(row); row = []; cur = ""; }
+        else cur += ch;
+      }
+      row.push(cur.trim()); if (row.some(Boolean)) rows.push(row);
+      return rows;
+    }
+
     function importCsv(raw) {
-      const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-      if (!lines.length) return;
-      const start = lines[0].toLowerCase().includes('title,') ? 1 : 0;
-      const now = Date.now();
-      let added = 0;
-      lines.slice(start).forEach((line, i) => {
-        const c = line.split(',').map(s => s.trim());
+      const rows = parseCsv(raw);
+      if (!rows.length) { csvStatus.textContent = "No valid CSV rows."; return; }
+      const hasHdr = rows[0].map(c => c.toLowerCase()).includes("title") && rows[0].map(c => c.toLowerCase()).includes("url");
+      const dataRows = hasHdr ? rows.slice(1) : rows;
+      const existing = new Set(items.map(i => norm(i.url)));
+      const now = Date.now(); let added = 0, skipped = 0;
+      dataRows.forEach((c, i) => {
+        const u = norm(c[1] || "");
         if (!c[0] || !c[1]) return;
-        items.unshift({ id: 'csv-' + now + '-' + i, addedAt: now + i, title: c[0], url: norm(c[1]), university: c[2] || 'MSBTE', branch: c[3] || 'Mechanical', semester: c[4] || 'Sem 6', category: c[5] || 'PYQ', subject: c[6] || c[0], code: c[7] || '', year: c[8] || '2026', trending: /^(true|1|yes)$/i.test(c[9] || '') });
-        added++;
+        if (skipDuplicates.checked && existing.has(u)) { skipped++; return; }
+        items.unshift({ id: "csv-" + now + "-" + i, addedAt: now + i, title: c[0], url: u, university: c[2] || "MSBTE", branch: c[3] || "Mechanical", semester: c[4] || "Sem 6", category: c[5] || "PYQ", subject: c[6] || c[0], code: c[7] || "", year: c[8] || "2026", trending: /^(true|1|yes)$/i.test(c[9] || "") });
+        existing.add(u); added++;
       });
       save();
-      csvStatus.textContent = `Imported ${added} row(s).`;
+      csvStatus.textContent = `Imported ${added} row(s), skipped ${skipped} duplicate(s).`;
     }
-    importCsvBtn.onclick = () => importCsv(csvInput.value);
-    importCsvFile.onchange = e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { csvInput.value = r.result; importCsv(r.result); }; r.readAsText(f); };
 
-    const dl = (txt, name, type) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type })); a.download = name; a.click(); };
-    dlJson.onclick = () => dl(JSON.stringify(items, null, 2), 'data.json', 'application/json');
+    loadSampleCsv.onclick = () => { csvInput.value = "title,url,university,branch,semester,category,subject,code,year,trending\nIEQ Descriptive PYQ 2026,/files/ieq.html,MSBTE,Mechanical,Sem 6,PYQ,Industrial Engineering & QC,22657,2026,true"; };
+    importCsvBtn.onclick = () => importCsv(csvInput.value);
+    importCsvFile.onchange = (e) => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { csvInput.value = r.result; importCsv(r.result); }; r.readAsText(f); };
+
+    const dl = (txt, name, type) => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([txt], { type })); a.download = name; a.click(); };
+    dlJson.onclick = () => dl(JSON.stringify(items, null, 2), "data.json", "application/json");
     dlXml.onclick = () => {
-      const today = new Date().toISOString().split('T')[0];
+      const today = new Date().toISOString().split("T")[0];
       const locs = [`<url><loc>${DOMAIN}/</loc><lastmod>${today}</lastmod></url>`, ...items.map(i => `<url><loc>${DOMAIN}${norm(i.url)}</loc><lastmod>${today}</lastmod></url>`)];
-      dl(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${locs.join('\n')}\n</urlset>`, 'sitemap.xml', 'application/xml');
+      dl(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${locs.join("\n")}\n</urlset>`, "sitemap.xml", "application/xml");
     };
-    importJson.onchange = e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { items = JSON.parse(r.result); save(); }; r.readAsText(f); };
-    checkSession();
+    importJson.onchange = (e) => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { items = JSON.parse(r.result); save(); }; r.readAsText(f); };
+    draw();
   </script>
 </body>
 </html>
